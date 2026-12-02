@@ -16,4 +16,4 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: brdgm/github-action-build@feature/sonar-secretless-auth
+      - uses: brdgm/github-action-build@v2
