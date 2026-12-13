@@ -22,7 +22,7 @@ jobs:
           cache: npm
 
       - run: npm ci --ignore-scripts
-      - run: npx --no-install playwright install --with-deps
+      - run: npx --no-install playwright install --with-deps --only-shell chromium
       - run: npm run build
       - run: npm run test:e2e
 
