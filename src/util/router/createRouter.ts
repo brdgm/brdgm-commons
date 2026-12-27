@@ -29,11 +29,11 @@ export default function createRouter(routes: Readonly<RouteRecordRaw[]>,
 
   // redirect to lase used route path
   let isFirstTransition = true
-  router.beforeEach((to, _from, next) => {
+  router.beforeEach(to => {
     const lastRouteFullPath = localStorage.getItem(localStorageKey)
-    if (to.name === homeRouteName && lastRouteFullPath && isFirstTransition) next(lastRouteFullPath)
-    else next()
+    const shouldRestoreLastRoute = to.name === homeRouteName && lastRouteFullPath && isFirstTransition
     isFirstTransition = false
+    if (shouldRestoreLastRoute) return lastRouteFullPath
   })
 
   return router
